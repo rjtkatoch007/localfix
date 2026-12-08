@@ -32,6 +32,17 @@ app.use(
 app.use("/api/reports", reportRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/admin", adminRoutes);
+const frontendPath = path.resolve(__dirname, "../../../frontend/dist");
+
+app.use(express.static(frontendPath));
+
+app.get(/.*/, (req, res, next) => {
+  if (req.path.startsWith("/api") || req.path.startsWith("/socket.io")) {
+    return next();
+  }
+
+  res.sendFile(path.join(frontendPath, "index.html"));
+});
 app.get("/api/health", async (req, res) =>
   res.json({
     status: "ok",
