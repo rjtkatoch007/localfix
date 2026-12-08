@@ -32,8 +32,15 @@ app.use(
 app.use("/api/reports", reportRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/admin", adminRoutes);
-const frontendPath = path.resolve(__dirname, "../../../frontend/dist");
+const frontendPath = path.resolve(__dirname, "../../frontend/dist");
 
+app.get("/api/health", async (req, res) =>
+  res.json({
+    status: "ok",
+    service: "localfix-api",
+    timestamp: new Date().toISOString(),
+  }),
+);
 app.use(express.static(frontendPath));
 
 app.get(/.*/, (req, res, next) => {
@@ -43,13 +50,6 @@ app.get(/.*/, (req, res, next) => {
 
   res.sendFile(path.join(frontendPath, "index.html"));
 });
-app.get("/api/health", async (req, res) =>
-  res.json({
-    status: "ok",
-    service: "localfix-api",
-    timestamp: new Date().toISOString(),
-  }),
-);
 app.use((req, res) => res.status(404).json({ message: "Route not found" }));
 app.use(errorHandler);
 module.exports = app;
