@@ -1,0 +1,2 @@
+const { DataTypes } = require('sequelize'); const sequelize = require('../config/database');
+module.exports = sequelize.define('StatusHistory', { id: { type: DataTypes.UUID, defaultValue: DataTypes.UUIDV4, primaryKey: true }, oldStatus: DataTypes.STRING(30), newStatus: { type: DataTypes.STRING(30), allowNull: false }, note: DataTypes.STRING(500) }, { tableName: 'status_history', underscored: true });

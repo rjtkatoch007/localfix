@@ -1,0 +1,2 @@
+const request=require('supertest');const app=require('../src/app');
+describe('auth validation',()=>{test('rejects invalid registration payload',async()=>{const r=await request(app).post('/api/auth/register').send({name:'A',email:'bad',password:'123'});expect(r.status).toBe(400);});test('rejects login without credentials',async()=>{const r=await request(app).post('/api/auth/login').send({});expect(r.status).toBe(400);});});

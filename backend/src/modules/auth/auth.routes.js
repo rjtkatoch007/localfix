@@ -1,0 +1,2 @@
+const router=require('express').Router();const c=require('./auth.controller');const asyncHandler=require('../../utils/asyncHandler');const validate=require('../../middlewares/validate');const {register,login}=require('./auth.schema');const {authenticate}=require('../../middlewares/auth');
+router.post('/register',validate(register),asyncHandler(c.register));router.post('/login',validate(login),asyncHandler(c.login));router.get('/me',authenticate,asyncHandler(c.me));module.exports=router;

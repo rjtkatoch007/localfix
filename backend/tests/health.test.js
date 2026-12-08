@@ -1,0 +1,2 @@
+const request=require('supertest');const app=require('../src/app');
+describe('health endpoint',()=>{test('returns service status',async()=>{const response=await request(app).get('/api/health');expect(response.status).toBe(200);expect(response.body.status).toBe('ok');});test('unknown route returns 404',async()=>{const response=await request(app).get('/does-not-exist');expect(response.status).toBe(404);});});

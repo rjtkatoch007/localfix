@@ -1,0 +1,3 @@
+const {z}=require('zod');const create=z.object({title:z.string().trim().min(5).max(140),description:z.string().trim().min(10).max(5000),categoryId:z.string().uuid(),latitude:z.coerce.number().min(-90).max(90),longitude:z.coerce.number().min(-180).max(180),address:z.string().max(255).optional()});
+const update=z.object({title:z.string().trim().min(5).max(140).optional(),description:z.string().trim().min(10).max(5000).optional(),categoryId:z.string().uuid().optional(),address:z.string().max(255).optional()}).refine(v=>Object.keys(v).length>0);
+const comment=z.object({content:z.string().trim().min(1).max(1000)});module.exports={create,update,comment};

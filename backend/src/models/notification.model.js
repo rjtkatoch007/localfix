@@ -1,0 +1,2 @@
+const { DataTypes } = require('sequelize'); const sequelize = require('../config/database');
+module.exports = sequelize.define('Notification', { id: { type: DataTypes.UUID, defaultValue: DataTypes.UUIDV4, primaryKey: true }, message: { type: DataTypes.STRING(500), allowNull: false }, isRead: { type: DataTypes.BOOLEAN, defaultValue: false }, reportId: DataTypes.UUID }, { tableName: 'notifications', underscored: true });

@@ -1,0 +1,1 @@
+const router=require('express').Router();const {Category}=require('../../models');const asyncHandler=require('../../utils/asyncHandler');router.get('/',asyncHandler(async(req,res)=>res.json(await Category.findAll({order:[['name','ASC']]}))));module.exports=router;

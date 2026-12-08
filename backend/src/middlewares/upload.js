@@ -1,0 +1,3 @@
+const multer=require('multer'); const path=require('path'); const fs=require('fs'); const {uploadDir}=require('../config/storage'); fs.mkdirSync(uploadDir,{recursive:true});
+const storage=multer.diskStorage({destination:(req,file,cb)=>cb(null,uploadDir),filename:(req,file,cb)=>cb(null,`${Date.now()}-${Math.round(Math.random()*1e9)}${path.extname(file.originalname).toLowerCase()}`)});
+module.exports=multer({storage,limits:{fileSize:(Number(process.env.MAX_FILE_SIZE_MB)||5)*1024*1024,files:4},fileFilter:(req,file,cb)=>{const allowed=['image/jpeg','image/png','image/webp']; cb(allowed.includes(file.mimetype)?null:new Error('Only JPEG, PNG, and WebP images are allowed'),allowed.includes(file.mimetype));}});

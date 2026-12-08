@@ -1,0 +1,3 @@
+require('dotenv').config();const http=require('http');const app=require('./app');const sequelize=require('./config/database');const {connectRedis}=require('./config/redis');const {attachSocket}=require('./sockets');
+async function start(){await sequelize.authenticate();console.log('PostgreSQL connected');await connectRedis();const server=http.createServer(app);const io=attachSocket(server);app.set('io',io);const port=process.env.PORT||3000;server.listen(port,()=>console.log(`LocalFix API listening on ${port}`));const shutdown=async()=>{server.close(async()=>{await sequelize.close();process.exit(0);});};process.on('SIGTERM',shutdown);process.on('SIGINT',shutdown);}
+start().catch(err=>{console.error('Startup failed:',err);process.exit(1);});

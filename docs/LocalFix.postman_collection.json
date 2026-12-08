@@ -1,0 +1,158 @@
+{
+  "info": {
+    "name": "LocalFix API",
+    "_postman_id": "localfix-capstone",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "categoryId",
+      "value": ""
+    },
+    {
+      "key": "reportId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Register resident",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Test Resident\",\"email\":\"test@example.com\",\"password\":\"Password123!\"}"
+        },
+        "url": "{{baseUrl}}/auth/register"
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"resident@localfix.dev\",\"password\":\"Resident123!\"}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "Categories",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/categories"
+      }
+    },
+    {
+      "name": "List reports",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/reports?page=1&limit=10"
+      }
+    },
+    {
+      "name": "Nearby reports",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/reports/nearby?lat=28.6139&lng=77.2090&radius=2000"
+      }
+    },
+    {
+      "name": "Create report (multipart)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "title",
+              "value": "Pothole near the park",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "A large pothole is causing difficulty for vehicles.",
+              "type": "text"
+            },
+            {
+              "key": "categoryId",
+              "value": "{{categoryId}}",
+              "type": "text"
+            },
+            {
+              "key": "latitude",
+              "value": "28.6139",
+              "type": "text"
+            },
+            {
+              "key": "longitude",
+              "value": "77.2090",
+              "type": "text"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/reports"
+      }
+    },
+    {
+      "name": "Vote for report",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/reports/{{reportId}}/votes"
+      }
+    },
+    {
+      "name": "Admin dashboard stats",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/admin/stats"
+      }
+    }
+  ]
+}

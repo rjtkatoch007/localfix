@@ -1,0 +1,25 @@
+const sequelize = require('../config/database');
+const User = require('./user.model');
+const Category = require('./category.model');
+const Report = require('./report.model');
+const ReportImage = require('./reportImage.model');
+const Vote = require('./vote.model');
+const Comment = require('./comment.model');
+const StatusHistory = require('./statusHistory.model');
+const Notification = require('./notification.model');
+
+User.hasMany(Report, { foreignKey: 'userId', as: 'reports' });
+Report.belongsTo(User, { foreignKey: 'userId', as: 'reporter' });
+Category.hasMany(Report, { foreignKey: 'categoryId', as: 'reports' });
+Report.belongsTo(Category, { foreignKey: 'categoryId', as: 'category' });
+Report.hasMany(ReportImage, { foreignKey: 'reportId', as: 'images', onDelete: 'CASCADE' });
+ReportImage.belongsTo(Report, { foreignKey: 'reportId' });
+Report.hasMany(Vote, { foreignKey: 'reportId', as: 'votes', onDelete: 'CASCADE' });
+Vote.belongsTo(User, { foreignKey: 'userId', as: 'user' });
+Report.hasMany(Comment, { foreignKey: 'reportId', as: 'comments', onDelete: 'CASCADE' });
+Comment.belongsTo(User, { foreignKey: 'userId', as: 'author' });
+Report.hasMany(StatusHistory, { foreignKey: 'reportId', as: 'history', onDelete: 'CASCADE' });
+StatusHistory.belongsTo(User, { foreignKey: 'changedBy', as: 'actor' });
+User.hasMany(Notification, { foreignKey: 'userId', as: 'notifications' });
+Notification.belongsTo(User, { foreignKey: 'userId' });
+module.exports = { sequelize, User, Category, Report, ReportImage, Vote, Comment, StatusHistory, Notification };
